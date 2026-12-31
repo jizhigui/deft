@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deft：按一下，事就办完了</title>
+<meta name="description" content="用键盘唤起的小面板：找应用、翻剪贴板、截图标注、录屏做 GIF、算数换算。免费开源，自己不联网。macOS 和 Windows。">
+<meta property="og:title" content="Deft：按一下，事就办完了">
+<meta property="og:description" content="用键盘唤起的小面板：找应用、翻剪贴板、截图标注、录屏做 GIF、算数换算。免费开源。">
+<meta property="og:image" content="https://jizhigui.github.io/deft/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d3d6dc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="40" height="40">Deft</a>
+  <nav aria-label="页面导航"><a href="#privacy">隐私</a><a href="#install">安装</a><a href="https://github.com/jizhigui/deft">GitHub</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="pitch">
+      <h1>按一下，<br>事就办完了</h1>
+      <div>
+        <p>Deft 是用键盘唤起的小面板。找应用、翻剪贴板、截图、录屏、算数，办完就收起，你还在原来的地方。</p>
+        <div class="get"><a class="cap dark" id="get" href="https://github.com/jizhigui/deft/releases/download/v0.9.1/Deft_0.9.1_universal.dmg">下载 macOS 版</a><a class="plain" id="other" href="#install">Windows 版</a></div>
+        <p class="fine">免费，开源，自己不联网</p>
+      </div>
+    </div>
+    <div class="rig">
+      <div class="stage" id="stage" role="region" aria-label="功能演示" aria-live="off"></div>
+      <div class="board" id="board" aria-label="按键切换演示"></div>
+    </div>
+    <p class="tip" id="tip">点一下深色或红色的键，或按键盘上的 <kbd>C</kbd> <kbd>S</kbd> <kbd>R</kbd>，换一个演示</p>
+  </section>
+
+  <section class="more">
+    <h2><span>还有这些，</span><span>也都在同一个面板里</span></h2>
+    <dl>
+      <div><dt>拼音找应用和文件</dt><dd>输入 <q>jsq</q> 就是计算器。文件搜索默认关闭，开启后只记文件名。</dd></div>
+      <div><dt>换算单位</dt><dd><q>10公里 英里</q>、<q>5kg to lb</q>、<q>100平方米 坪</q>，回车就粘贴结果。</dd></div>
+      <div><dt>常用短语</dt><dd>给地址、话术起个短码。可以带日期，也可以留空，粘贴前再填。</dd></div>
+      <div><dt>识别图里的文字</dt><dd>框住屏幕上的字，直接变成能粘贴的文本，用系统自带的本机识别。</dd></div>
+      <div><dt>截图当场标注</dt><dd>箭头、序号、荧光笔、马赛克。打了码的地方，不会另存一份原图。</dd></div>
+      <div><dt>多块屏幕</dt><dd>鼠标移到哪块屏幕，就在哪块上划区域，截图和录屏都一样。</dd></div>
+    </dl>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <h2><span>你复制过什么，</span><span>只有这台电脑知道</span></h2>
+    <div>
+      <p>剪贴板记录默认关闭，由你决定开不开。开启后加密存在本机，不上传，随时可以暂停、排除某个应用或清空。</p>
+      <p>常见的密码应用始终不记录，其他应用标为敏感的内容也会跳过。但不是每个应用都会标，所以仍可能漏掉个别密码。加密也防不住以你的账号运行的恶意程序。</p>
+      <p>不放心就看代码，全部在 <a href="https://github.com/jizhigui/deft">GitHub</a> 上，MIT 许可。</p>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <h2>安装</h2>
+    <div class="systems">
+      <article>
+        <h3>macOS</h3>
+        <p>macOS 14 或更新，Intel 和 Apple 芯片通用</p>
+        <a class="cap dark" data-ext=".dmg" href="https://github.com/jizhigui/deft/releases/download/v0.9.1/Deft_0.9.1_universal.dmg">下载 .dmg</a>
+        <ol><li>打开安装包，把 Deft 拖进“应用程序”。</li><li>没有经过苹果公证，首次打开会被拦下。到“系统设置 → 隐私与安全性”，点“仍要打开”。</li><li>按 <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>空格</kbd>，跟着新手指引走一遍。</li></ol>
+      </article>
+      <article>
+        <h3>Windows</h3>
+        <p>Windows 10 22H2 或 11，64 位</p>
+        <a class="cap" data-ext=".exe" href="https://github.com/jizhigui/deft/releases/download/v0.9.1/Deft_0.9.1_x64-setup.exe">下载 .exe（试用）</a>
+        <ol><li>运行安装包。没有签名，出现蓝色警告时点“更多信息 → 仍要运行”。</li><li>按 <kbd>Alt</kbd> <kbd>空格</kbd> 唤起。</li></ol>
+        <p class="warn">这个版本还没有在真实的 Windows 电脑上测过。截图和录屏用的是系统自带工具，识别屏幕文字和制作 GIF 目前只有 macOS 有。遇到问题请到 <a href="https://github.com/jizhigui/deft/issues">GitHub</a> 告诉我们。</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><span>Deft，MIT 许可</span><a href="https://github.com/jizhigui/deft/releases">更新记录</a><a href="https://github.com/jizhigui/deft#使用">全部快捷键</a></footer>
+<script src="main.js"></script>
+</body>
+</html>
