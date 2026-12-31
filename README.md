@@ -4,7 +4,7 @@
 
 ## 安装
 
-安装包在 `installers/`，macOS 版用自签名证书，Windows 版未签名，首次打开会有系统警告。
+安装包在 [Releases](https://github.com/jizhigui/deft/releases/latest) 下载（自己构建的在 `installers/`）。macOS 版用自签名证书，Windows 版未签名，首次打开会有系统警告。
 
 - **macOS 14+**（Intel、Apple 芯片通用）：打开 `.dmg`，把 Deft 拖进“应用程序”。首次打开被拦下后，到“系统设置 → 隐私与安全性”点“仍要打开”。
 - **Windows 10 22H2 / 11 x64**：运行 `setup.exe`，出现蓝色警告时点“更多信息 → 仍要运行”。**这个包还没有在 Windows 上运行过。**
@@ -116,3 +116,7 @@ PROTOOL_SELFTEST=1 target/universal-apple-darwin/release/bundle/macos/Deft.app/C
 ### 签名证书
 
 本机登录钥匙串里有一张自签名证书 `ProTool Self-Signed`（2036 年到期），打包脚本会自动使用。它只用来让 macOS 认出“还是同一个应用”，不能消除首次打开的系统警告。换电脑打包时，要从“钥匙串访问”导出这张证书和私钥再导入；丢了可以重建，代价是重新授权一次。
+
+## 许可
+
+[MIT](LICENSE)
