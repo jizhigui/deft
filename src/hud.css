@@ -1,0 +1,52 @@
+@import "./base.css";
+html, body { background: transparent; }
+body { display: flex; align-items: center; justify-content: center; }
+
+/* 录制中的控制条。窗口大小见 overlay.rs 的 HUD_BAR、HUD_CARD */
+.dock { height: 48px; }
+#dot { flex: none; width: 10px; height: 10px; margin: 0 1px 0 9px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 3.5px rgb(220 61 67 / .18); animation: blink 1.8s ease-in-out infinite; }
+#time { min-width: 48px; padding: 0 4px 0 7px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.paused #dot { background: var(--faint); box-shadow: none; animation: none; } .paused #time { color: var(--muted); }
+@keyframes blink { 50% { opacity: .35; } }
+.dock .say { flex: 1; padding-left: 9px; }
+
+/* 一句话的提示 */
+.note { max-width: 396px; padding: 0 14px 0 12px; animation: rise .16s ease-out; }
+.note:has(button) { padding-right: 7px; }
+.note > svg { flex: none; width: 18px; height: 18px; color: var(--ok); stroke-width: 2.2; }
+.note.error > svg, #what.error > svg { color: var(--danger); } .note.error .say { overflow: hidden; text-overflow: ellipsis; }
+.dock.note .say { flex: 0 1 auto; padding: 0 2px 0 5px; }
+.note small { min-width: 0; overflow: hidden; padding-left: 5px; color: var(--muted); font-size: 12.5px; text-overflow: ellipsis; }
+.note #dot { background: var(--accent); box-shadow: 0 0 0 3.5px var(--wash); margin: 0 5px 0 4px; }
+
+/* 录完的卡片 */
+#card { width: 288px; padding: 8px; border-radius: 18px; background: var(--raise); box-shadow: 0 0 0 .5px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .16), 0 10px 26px -6px rgb(0 0 0 / .34); animation: rise .18s ease-out; }
+#shot { position: relative; display: block; width: 100%; height: 112px; border-radius: 10px; overflow: hidden; background: var(--cap); }
+#shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(128 128 128 / .28); }
+#shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
+#shot .play { position: absolute; left: calc(50% - 18px); top: calc(50% - 18px); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(22 23 28 / .72); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); color: #fff; }
+#shot .play svg { width: 17px; height: 17px; fill: currentColor; stroke-width: 1; }
+#shot:hover .play { background: rgb(22 23 28 / .9); }
+#shot .long { position: absolute; right: 8px; bottom: 8px; line-height: 22px; }
+#close { position: absolute; top: 14px; right: 14px; }
+#wrap { position: relative; }
+#what { display: flex; align-items: center; gap: 8px; padding: 10px 6px 8px; }
+#what > svg { flex: none; width: 18px; height: 18px; color: var(--ok); stroke-width: 2.2; }
+#what div { min-width: 0; } #what b { display: block; font-weight: 600; line-height: 19px; }
+#what small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 17px; text-overflow: ellipsis; white-space: nowrap; }
+/* 卡片贴着窗口的右下角，矮一些时也不悬空 */
+body.corner { align-items: flex-end; padding-bottom: 24px; }
+#card.plain #close { top: 12px; right: 12px; background: none; box-shadow: none; color: var(--muted); }
+#card.plain #what { padding-right: 34px; } #card.plain #what small { white-space: normal; }
+#all { flex: none; margin-left: auto; height: 26px; padding: 0 10px; border-radius: 8px; background: var(--cap); font-size: 12px; font-weight: 500; } #all:hover { background: var(--sel); }
+#main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 0 0 4px; } #main[hidden] { display: none; }
+.big { display: flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 9px; background: var(--cap); font-size: 13.5px; font-weight: 600; }
+.big span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .big svg { flex: none; width: 17px; height: 17px; }
+.big.fix { background: var(--fill); color: var(--on); }
+.big:hover { background: var(--sel); } .big.fix:hover { background: color-mix(in srgb, var(--fill) 84%, var(--raise)); }
+#acts { display: flex; flex-wrap: wrap; } #acts .danger:hover { color: var(--danger); } #acts .big { flex: 0 0 100%; margin: 4px 0 0; }
+#acts .act { flex: 1 1 auto; max-width: none; gap: 3px; padding: 6px 4px 4px; }
+#acts .act svg { width: 18px; height: 18px; }
+#acts .act .key { display: none; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #dot, #card, .note { animation: none; } }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>贴图</title>
+    <link rel="stylesheet" href="/src/base.css" />
+    <style>
+      body { background: #8884; cursor: move; }
+      body::after { content: ""; position: fixed; inset: 0; box-shadow: inset 0 0 0 .5px rgb(128 128 128 / .5); pointer-events: none; }
+      img { display: block; width: 100%; height: 100%; pointer-events: none; }
+      #close { position: fixed; top: 8px; right: 8px; opacity: 0; transition: opacity .12s; }
+      #out { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; height: 26px; line-height: 26px; cursor: grab; opacity: 0; transition: opacity .12s; }
+      #out svg { width: 13px; height: 13px; stroke-width: 2.2; }
+      body:hover #close, body:hover #out { opacity: 1; }
+      @media (max-width: 130px), (max-height: 80px) { #out { display: none; } }
+    </style>
+  </head>
+  <body title="拖动移动 · 滚轮缩放 · 双击或 Esc 关闭">
+    <img id="img" alt="" />
+    <button id="close" class="shut" tabindex="-1" aria-label="关闭"></button>
+    <div id="out" class="chip" title="按住拖到聊天窗口或文件夹">按住拖走</div>
+    <script type="module" src="/src/float.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Deft</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <span id="glass"></span>
+      <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="list" aria-label="搜索" />
+      <nav id="tabs" class="pair" hidden></nav>
+      <div id="tools"></div>
+    </header>
+    <main>
+      <div id="list" role="listbox" aria-label="结果"></div>
+      <section id="preview"></section>
+    </main>
+    <footer id="dock"></footer>
+    <section id="guide" aria-label="新手指引"></section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

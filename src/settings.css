@@ -1,0 +1,78 @@
+@import "./base.css";
+body { display: flex; }
+#nav { flex: none; width: 174px; padding: 14px 4px 14px 12px; }
+#nav button { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 8px; border-radius: 8px; text-align: left; }
+#nav button + button { margin-top: 2px; }
+#nav button:hover { background: var(--hover); }
+#nav button.on { background: var(--pick); box-shadow: var(--pick-edge); font-weight: 500; }
+#nav .tile { width: 26px; height: 26px; } #nav .tile svg { width: 17px; height: 17px; }
+main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#page { flex: 1; min-height: 0; overflow-y: scroll; padding: 19px 15px 24px 20px; }
+#page::-webkit-scrollbar { width: 9px; }
+#page::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: none; }
+#page:hover::-webkit-scrollbar-thumb { background: var(--sel) content-box; } #page::-webkit-scrollbar-thumb:hover { background: var(--faint) content-box; }
+h1 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 28px; margin-bottom: 12px; }
+h2 { margin: 24px 2px 8px; color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.note { margin: 8px 2px 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+.group { border-radius: 12px; background: var(--raise); box-shadow: 0 0 0 .5px var(--line), 0 1px 2px rgb(20 22 40 / .03); }
+.line { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 7px 14px; }
+.line + .line::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; border-top: 1px solid var(--line); }
+.line .what { flex: 1; min-width: 0; }
+.line .what > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line .what small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.line .state { color: var(--muted); font-size: 13px; }
+.line .state.ok { color: var(--ok); }
+.line.pick:hover { background: var(--hover); }
+.line.pick:first-child { border-radius: 11px 11px 0 0; } .line.pick:last-child { border-radius: 0 0 11px 11px; } .line.pick:only-child { border-radius: 11px; }
+
+.btn { flex: none; height: 28px; padding: 0 12px; border-radius: 7px; background: var(--cap); font-size: 13px; }
+.btn:hover { background: var(--sel); }
+.btn.main { background: var(--fill); color: var(--on); font-weight: 600; }
+.btn.bad { color: var(--danger); }
+.btn.plain { background: none; color: var(--accent); } .line > .btn.plain:last-child { margin-right: -12px; } /* 没有底色，字要和上下的控件对齐 */
+.btn.plain:hover { background: var(--wash); }
+select, input[type=text], textarea { border: 0; border-radius: 7px; background: var(--field); box-shadow: var(--field-edge); color: var(--fg); font: inherit; font-size: 13px; }
+select { appearance: none; box-shadow: none; height: 28px; max-width: 200px; padding: 0 26px 0 11px; background: var(--cap) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238a8c95' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; }
+input[type=text], textarea { width: 100%; padding: 7px 10px; user-select: text; }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+textarea { height: 172px; resize: none; line-height: 1.6; }
+
+/* 填写的地方是凹下去的一块，和能按的按钮分开 */
+:root { --field: #fff; --field-edge: inset 0 0 0 .5px rgb(20 22 40 / .24), inset 0 1px 2px rgb(20 22 40 / .05); }
+@media (prefers-color-scheme: dark) { :root { --field: rgb(0 0 0 / .2); --field-edge: inset 0 0 0 .5px rgb(255 255 255 / .2); } .switch { background: #6c6e78; } }
+
+/* 开关 */
+.switch { flex: none; position: relative; width: 38px; height: 22px; border-radius: 11px; background: #8b8d97; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .3); transition: transform .15s; }
+.switch[aria-checked=true] { background: var(--fill); }
+.switch[aria-checked=true]::after { background: var(--on); transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+
+.key { display: flex; align-items: center; justify-content: flex-end; min-width: 96px; height: 34px; padding: 0 6px; border-radius: 8px; color: var(--muted); font-size: 13px; }
+.key:hover { background: var(--hover); }
+.key.on { padding: 0 12px; background: var(--wash); color: var(--accent); }
+.key .cap { min-width: 25px; color: var(--fg); font-size: 13px; line-height: 24px; }
+.key.bad .cap { color: var(--danger); }
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.form label { color: var(--muted); font-size: 12.5px; }
+.form label > :last-child { display: block; margin-top: 4px; }
+.form .wide { grid-column: 1 / -1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chips .btn { height: 25px; padding: 0 9px; font-size: 12px; }
+.bar { display: flex; gap: 8px; margin-top: 16px; }
+.bar i { flex: 1; }
+.head { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 12px; }
+.head h1 { margin: 0; }
+.head .btn.main { margin-left: auto; }
+.empty { padding: 34px 24px; color: var(--muted); text-align: center; line-height: 1.7; }
+.empty strong { display: block; color: var(--fg); font-weight: 600; }
+
+/* 占自己的位置，不盖住上面的内容 */
+#message { flex: none; margin: 8px 24px 16px 20px; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 8px 7px 14px; border-radius: 10px; background: var(--raise); box-shadow: var(--lift); font-size: 13px; line-height: 1.5; }
+main:has(#message:not([hidden])) #page { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+#message span { flex: 1; }
+#message.error span { color: var(--danger); }
+
+.btn:active { filter: brightness(.94); }

@@ -1,0 +1,100 @@
+/* 所有窗口共用的颜色与控件。整套界面只有墨色深浅，图标和快捷键做成键帽；有颜色的只剩真正的应用图标、录制的红色和少量的链接、焦点。 */
+:root {
+  color-scheme: light dark; --rec: #dc3d43;
+  --bg: #f1f1f3; --glass: rgb(243 243 246 / .8); --raise: #fff; --knob: #fff; --well: rgb(20 22 40 / .035); --fg: #1b1c20; --muted: #5b5d67; --faint: #696b75;
+  --line: rgb(20 22 40 / .08); --sel: rgb(20 22 40 / .085); --hover: rgb(20 22 40 / .045); --cap: rgb(20 22 40 / .07);
+  --accent: #085bc8; --wash: rgb(8 91 200 / .11); --fill: #1e1f24; --on: #fff;
+  --key: linear-gradient(#fff, #f4f4f7); --key-edge: 0 0 0 .5px rgb(20 22 40 / .15), 0 1px 0 .5px rgb(20 22 40 / .11), 0 2px 3px rgb(20 22 40 / .06); --glyph: #3a3c45;
+  --pick: #fff; --pick-edge: 0 0 0 .5px rgb(20 22 40 / .13), 0 1px 2px rgb(20 22 40 / .07), 0 5px 14px -5px rgb(20 22 40 / .2); --plate: rgb(255 255 255 / .55); --plate-edge: inset 0 0 0 .5px rgb(20 22 40 / .09); --danger: #c62a2f; --ok: #1f7a45;
+  --lift: 0 0 0 .5px rgb(20 22 40 / .1), 0 6px 20px -6px rgb(20 22 40 / .22);
+  font: 14px/1.4 -apple-system, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #232428; --glass: rgb(30 31 36 / .64); --raise: #313339; --knob: rgb(255 255 255 / .17); --well: rgb(255 255 255 / .045); --fg: #f1f1f4; --muted: #b0b2bb; --faint: #9c9ea8;
+    --line: rgb(255 255 255 / .085); --sel: rgb(255 255 255 / .115); --hover: rgb(255 255 255 / .06); --cap: rgb(255 255 255 / .12);
+    --accent: #74b0ff; --wash: rgb(116 176 255 / .17); --fill: #f0f0f3; --on: #1a1b1f;
+    --key: linear-gradient(rgb(255 255 255 / .19), rgb(255 255 255 / .105)); --key-edge: inset 0 .5px 0 rgb(255 255 255 / .22), 0 0 0 .5px rgb(0 0 0 / .45), 0 1px 1.5px .5px rgb(0 0 0 / .32); --glyph: #e6e7ec;
+    --pick: rgb(255 255 255 / .12); --pick-edge: inset 0 .5px 0 rgb(255 255 255 / .13), 0 0 0 .5px rgb(0 0 0 / .25), 0 4px 12px -4px rgb(0 0 0 / .4); --plate: rgb(255 255 255 / .04); --plate-edge: inset 0 0 0 .5px rgb(255 255 255 / .09); --danger: #ff8a8a; --ok: #6fd39a;
+    --lift: 0 0 0 .5px rgb(255 255 255 / .13), 0 8px 22px -6px rgb(0 0 0 / .55);
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--fg); user-select: none; cursor: default; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 功能图标做成键帽，都是墨色；录屏保留红色，因为红色本身就是“在录”的意思 */
+.tile { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 7.5px; background: var(--key); box-shadow: var(--key-edge); color: var(--glyph); font-weight: 600; font-size: 13px; }
+.tile svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.tile.rec { color: var(--rec); }
+.tile.swatch { box-shadow: inset 0 0 0 1px rgb(128 128 128 / .4); }
+@media (prefers-color-scheme: dark) { .tile.rec { color: #ff7f83; } }
+
+.cap { min-width: 20px; padding: 0 5px; border-radius: 5px; background: var(--key); box-shadow: var(--key-edge); color: var(--muted); font: inherit; font-size: 11.5px; line-height: 19px; text-align: center; }
+.keys { display: inline-flex; gap: 3px; }
+
+/* 动作栏里的一项：上图标、下文字，图标右上角是按键。只有回车会执行的那一项有底色 */
+.act { position: relative; flex: 1 1 0; min-width: 0; max-width: 112px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 7px; border-radius: 10px; color: var(--muted); font-size: 11.5px; line-height: 15px; }
+.act svg { width: 20px; height: 20px; }
+.act .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act .key { position: absolute; top: 5px; left: calc(50% + 14px); color: var(--faint); font-size: 10.5px; font-weight: 500; line-height: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act:hover { background: var(--hover); color: var(--fg); }
+.act.on { background: var(--fill); color: var(--on); font-weight: 500; }
+.act.on .key { color: color-mix(in srgb, var(--on) 72%, transparent); font-weight: 600; }
+.act:active { background: var(--sel); } .act.on:active { filter: brightness(.94); }
+.act:disabled { opacity: .38; }
+
+/* 分段选择：工具条、剪贴板类型共用 */
+.pair { display: flex; padding: 2px; border-radius: 9px; background: var(--cap); }
+.pair > [aria-pressed=true] { background: var(--knob) !important; color: var(--fg) !important; box-shadow: 0 0 0 .5px rgb(0 0 0 / .05), 0 1px 2px rgb(0 0 0 / .14); }
+
+/* 压在画面上的小标签：选区尺寸、按钮名称、视频时长。不分深浅色 */
+.chip { padding: 0 8px; border-radius: 7px; background: rgb(22 23 28 / .88); box-shadow: 0 0 0 .5px rgb(255 255 255 / .22); color: #fff; font-size: 12px; font-weight: 500; line-height: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 压在画面上的圆形关闭按钮 */
+.shut { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgb(22 23 28 / .72); box-shadow: 0 0 0 .5px rgb(255 255 255 / .3); color: #fff; }
+.shut:hover { background: rgb(22 23 28 / .95); } .shut svg { width: 13px; height: 13px; stroke-width: 2.4; }
+
+/* 浮在桌面上的工具条：和主面板底部的动作栏同一个样子。底下可能是任何壁纸，所以用不透明的底色，外面再描一圈 */
+.dock { --edge: rgb(20 22 40 / .16); display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 7px; border-radius: 16px; background: var(--raise); box-shadow: 0 0 0 .5px var(--edge), 0 1px 2px rgb(0 0 0 / .12), 0 4px 10px -2px rgb(0 0 0 / .14), 0 16px 36px -8px rgb(0 0 0 / .34); font-size: 13px; line-height: 18px; white-space: nowrap; }
+.dock .sep { flex: none; width: 1px; height: 20px; margin: 0 5px; background: var(--line); }
+.dock .say { padding: 0 8px 0 6px; font-weight: 500; }
+.dock .btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; height: 34px; min-width: 34px; padding: 0 10px; border-radius: 9px; color: var(--muted); font-weight: 500; }
+.dock .btn svg { flex: none; width: 18px; height: 18px; }
+.dock .btn.icon { padding: 0; }
+.dock .btn:hover { background: var(--hover); color: var(--fg); }
+.dock .btn:active { background: var(--sel); } .dock .btn:disabled { opacity: .36; background: none; }
+.dock .btn[aria-pressed=true] { background: var(--sel); color: var(--fg); }
+.dock .btn .cap { min-width: 18px; padding: 0 5px; font-size: 11px; font-weight: 600; line-height: 18px; }
+.dock .btn.main, .dock .btn.stop { padding: 0 9px 0 12px; color: #fff; font-weight: 600; }
+.dock .btn.main { background: var(--fill); color: var(--on); } .dock .btn.main:hover { background: color-mix(in srgb, var(--fill) 84%, var(--raise)); }
+.dock .btn.stop { background: var(--rec); } .dock .btn.yes { padding: 0 13px; } .dock .btn.stop svg, .dock .btn.main .dotted { fill: currentColor; } .dock .btn.stop:hover { background: #c22f35; }
+.dock .btn.main .cap, .dock .btn.stop .cap { background: rgb(255 255 255 / .2); box-shadow: none; color: inherit; }
+@media (prefers-color-scheme: dark) { .dock { --edge: rgb(255 255 255 / .2); } .dock .btn.main .cap { background: rgb(0 0 0 / .12); } }
+/* 指着图标时的中文名称，见 tips.ts */
+.tips { position: fixed; z-index: 20; pointer-events: none; opacity: 0; } .tips.on { opacity: 1; transition: opacity .1s; }
+.dock .pair .btn { height: 30px; border-radius: 7px; } .dock .pair { gap: 2px; }
+
+/* 标注：颜色、输入中的文字 */
+.dock .btn.dot { width: 28px; min-width: 28px; } .dock .btn.dot:hover { background: none; }
+.btn.dot::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 1px rgb(128 128 128 / .4); transition: transform .12s; }
+.btn.dot:hover::before { transform: scale(1.12); }
+.dock .btn.dot::before { box-shadow: inset 0 0 0 1px rgb(128 128 128 / .4); } .dock .btn.dot.on::before { box-shadow: inset 0 0 0 1px rgb(128 128 128 / .4), 0 0 0 2px var(--raise), 0 0 0 3.5px var(--fg); }
+@media (prefers-reduced-motion: reduce) { .btn.dot::before { transition: none; } }
+.ink { position: absolute; z-index: 1; min-width: 60px; padding: 0; border: 1px dashed var(--accent); outline: 0; background: none; font: 600 20px/1.2 -apple-system, "Segoe UI", "PingFang SC", sans-serif; }
+
+/* 菜单 */
+.cover { position: fixed; inset: 0; z-index: 9; cursor: default; }
+.menu { position: absolute; min-width: 184px; padding: 6px; border-radius: 14px; background: var(--raise); box-shadow: 0 0 0 .5px rgb(20 22 40 / .18), 0 2px 6px rgb(0 0 0 / .1), 0 12px 32px -6px rgb(0 0 0 / .34); animation: menu .1s ease-out; }
+.menu .item { display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 8px 0 9px; border-radius: 8px; font-size: 13px; text-align: left; white-space: nowrap; }
+.menu .item svg { flex: none; width: 17px; height: 17px; color: var(--muted); } .menu .item span { flex: 1; } .menu .cap { background: none; box-shadow: none; padding: 0; color: var(--faint); }
+.menu .item.on { background: var(--sel); } .menu .item.on svg, .menu .item.on .cap { color: inherit; }
+.menu .danger { color: var(--danger); } .menu .danger svg { color: inherit; } .menu .danger.on { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.menu .split { margin-top: 11px; overflow: visible; position: relative; } .menu .split::before { content: ""; position: absolute; top: -6px; left: 8px; right: 8px; height: 1px; background: var(--line); }
+@keyframes menu { from { opacity: 0; transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
+@media (prefers-color-scheme: dark) { .menu { box-shadow: 0 0 0 .5px rgb(255 255 255 / .2), 0 12px 32px -6px rgb(0 0 0 / .6); } }

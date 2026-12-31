@@ -1,0 +1,99 @@
+/* 新手指引。固定用深色的舞台，不分浅色深色外观；动画只用位移和透明度 */
+.guiding #guide {
+  --bg: #0f1013; --raise: #24262c; --fg: #f5f5f7; --muted: #b4b6bf; --faint: #9699a4; --line: rgb(255 255 255 / .1); --cap: rgb(255 255 255 / .12); --hover: rgb(255 255 255 / .08); --fill: #f3f3f5; --on: #17181b; --accent: #fff;
+  --key: linear-gradient(rgb(255 255 255 / .2), rgb(255 255 255 / .1)); --key-edge: inset 0 .5px 0 rgb(255 255 255 / .25), 0 0 0 .5px rgb(0 0 0 / .5), 0 1px 2px rgb(0 0 0 / .4); --glyph: #eceDf1;
+  color-scheme: dark; position: absolute; inset: 0; overflow: hidden; display: block; color: var(--fg);
+  background: radial-gradient(90% 70% at 50% 108%, #34373f, transparent 70%), radial-gradient(60% 50% at 50% -10%, #22242a, transparent 75%), var(--bg);
+}
+.mac.guiding #guide, .mac .guiding #guide { border-radius: 18px; }
+#guide { display: none; }
+.guiding > :not(#guide) { display: none; }
+
+/* 文字 */
+.g-head { position: absolute; top: 30px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 90px; text-align: center; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.g-head h1 { font-size: 27px; font-weight: 650; line-height: 34px; letter-spacing: -.01em; }
+.g-head p { max-width: 560px; color: var(--muted); font-size: 14px; line-height: 1.6; text-wrap: balance; }
+.g-caps { display: flex; gap: 22px; min-height: 26px; margin-top: 2px; }
+.g-caps > span { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.g-caps .cap { min-width: 26px; padding: 0 7px; border-radius: 6px; color: var(--fg); font-size: 13px; line-height: 25px; }
+[data-page=first] .g-head { transform: translateY(14px); }
+[data-page=first] .g-head h1 { font-size: 46px; line-height: 56px; font-weight: 700; letter-spacing: -.03em; }
+[data-page=first] .g-caps .cap { min-width: 34px; font-size: 16px; line-height: 33px; border-radius: 8px; }
+[data-page=last] .g-head { transform: translateY(34px); }
+.enter { animation: g-enter .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.g-head p.enter { animation-delay: .06s; } .g-caps.enter { animation-delay: .12s; } .g-stage.enter { animation-delay: .1s; }
+@keyframes g-enter { from { opacity: 0; transform: translateY(14px); } }
+
+/* 立体键盘：第一页是主角，之后退到下方 */
+.g-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 340px; perspective: 900px; perspective-origin: 50% -10%; -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .8s; animation: g-land 1.1s cubic-bezier(.16, .9, .24, 1) backwards; }
+.g-tilt { position: absolute; left: 50%; top: 52px; width: 720px; margin-left: -360px; transform: rotateX(46deg); }
+/* 演示页给舞台让位：上面两排淡出，留下快捷键所在的几排 */
+[data-page=demo] .g-scene { transform: translateY(14px) scale(.96); -webkit-mask-image: linear-gradient(transparent 38%, #000 52%, #000 82%, transparent 99%); }
+@keyframes g-land { from { transform: translateY(260px) scale(1.25); opacity: 0; } }
+.g-board { display: flex; flex-direction: column; gap: 7px; padding: 14px; border-radius: 20px; background: linear-gradient(#26282e, #191a1e); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 1px #000, 0 16px 0 -2px #0b0b0d, 0 40px 50px rgb(0 0 0 / .6); }
+.g-row { display: flex; gap: 7px; }
+.g-key { position: relative; flex: 1 1 0; min-width: 0; height: 42px; border-radius: 8px; background: linear-gradient(#3d4048, #2c2e35); box-shadow: inset 0 1px 0 rgb(255 255 255 / .17), 0 4px 0 #0c0d0f, 0 5px 6px rgb(0 0 0 / .5); transition: transform .09s, opacity .4s; }
+.g-key b { position: absolute; inset: 0; display: grid; place-items: center; color: #a9acb6; font-size: 13px; font-weight: 500; }
+.g-key i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(#fff, #cdd1dc); box-shadow: 0 0 22px rgb(255 255 255 / .55); opacity: 0; }
+.g-key.lit { background: linear-gradient(#fff, #d9dbe2); box-shadow: inset 0 1px 0 #fff, 0 4px 0 #85878f, 0 0 26px rgb(255 255 255 / .42); }
+.g-key.lit b { z-index: 1; color: #17181b; font-weight: 650; }
+.red .g-key.lit { background: linear-gradient(#f4666b, #d8383e); box-shadow: inset 0 1px 0 #ff9a9d, 0 4px 0 #7c1c20, 0 0 28px rgb(220 61 67 / .65); }
+.red .g-key.lit b { color: #fff; } .red .g-key i { background: linear-gradient(#ff8c90, #dc3d43); box-shadow: 0 0 22px rgb(220 61 67 / .6); }
+.g-key.down { transform: translateY(4px); }
+
+/* 演示的舞台 */
+.g-stage { position: absolute; top: 162px; left: 50%; width: 560px; height: 176px; margin-left: -280px; }
+.g-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 2px; vertical-align: -.2em; background: var(--fg); animation: g-blink 1.1s steps(1) infinite; }
+@keyframes g-blink { 50% { opacity: 0; } }
+.g-panel, .g-chat, .g-win, .g-clip { background: var(--raise); box-shadow: inset 0 .5px 0 rgb(255 255 255 / .2), 0 0 0 .5px rgb(255 255 255 / .1), 0 18px 40px -8px rgb(0 0 0 / .7); }
+.g-panel { width: 470px; height: 138px; margin: 10px auto 0; border-radius: 16px; overflow: hidden; }
+.g-input { display: flex; align-items: center; height: 60px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 21px; }
+.g-input svg { width: 20px; height: 20px; margin-right: 12px; color: var(--muted); }
+.g-hit { display: flex; align-items: center; gap: 13px; height: 60px; margin: 8px; padding: 0 12px; border-radius: 10px; background: var(--cap); opacity: 0; transform: translateY(10px); }
+.g-hit.on { opacity: 1; transform: none; transition: opacity .2s, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+.g-hit .icon, .g-hit .tile { width: 36px; height: 36px; } .g-hit > div { flex: 1; }
+.g-hit strong { display: block; font-size: 16px; font-weight: 600; line-height: 21px; } .g-hit small { color: var(--muted); font-size: 12px; line-height: 16px; display: block; }
+.g-do { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+
+.g-clips { position: absolute; left: 0; top: 4px; width: 262px; }
+.g-clip { display: flex; align-items: center; gap: 10px; height: 46px; margin-bottom: 9px; padding: 0 12px 0 9px; border-radius: 12px; font-size: 13.5px; white-space: nowrap; opacity: 0; transform: translateY(-22px) scale(.96); }
+.g-clip.in { opacity: 1; transform: none; transition: opacity .25s, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+.g-clip.on { background: #42454e; } .g-clip.ghost { position: absolute; margin: 0; opacity: 1; background: #42454e; }
+.g-chat { position: absolute; right: 0; top: 26px; width: 258px; height: 108px; padding: 14px 16px; border-radius: 14px; transition: box-shadow .3s; }
+.g-chat small { color: var(--faint); font-size: 12px; } .g-chat p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
+.g-chat .g-typed { border-radius: 4px; transition: background .5s; } .g-chat.got .g-typed { background: rgb(255 255 255 / .16); }
+.g-mouse { position: absolute; left: 330px; top: 150px; width: 22px; height: 22px; background: #fff; clip-path: polygon(8% 0, 8% 82%, 30% 63%, 45% 98%, 60% 91%, 45% 58%, 74% 56%); }
+.g-mouse.go { transform: translate(-138px, -118px); transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+.g-mouse.tap { transform: translate(-138px, -118px) scale(.8); transition: transform .12s; }
+
+.g-desk { position: absolute; inset: 0 60px 10px; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, #3b3e47, #1d1e23); box-shadow: 0 0 0 .5px rgb(255 255 255 / .16), 0 18px 40px -8px rgb(0 0 0 / .7); }
+.g-win { position: absolute; left: 40px; top: 22px; width: 268px; height: 128px; border-radius: 10px; }
+.g-dots { display: flex; gap: 5px; padding: 9px 10px; } .g-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .25); }
+.g-bars { display: flex; align-items: end; gap: 12px; height: 82px; padding: 0 22px; } .g-bars i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(#e9eaee, #8b8e99); }
+.g-area { position: absolute; left: 56px; top: 40px; border-radius: 3px; opacity: 0; }
+.pick .g-area { opacity: 1; box-shadow: 0 0 0 1.5px #fff, 0 0 0 600px rgb(0 0 0 / .5); }
+.g-area .chip { position: absolute; left: 0; top: -30px; line-height: 21px; font-size: 11px; }
+.g-area svg { position: absolute; left: 34px; top: 16px; width: 140px; overflow: visible; stroke: var(--rec); stroke-width: 4.5; } .g-area path { stroke-dasharray: 190; stroke-dashoffset: 190; }
+.draw .g-area path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease-out; }
+.g-desk::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; } .flash::after { animation: g-flash .45s ease-out; }
+@keyframes g-flash { from { opacity: .75; } }
+.g-said { position: absolute; right: 12px; bottom: 12px; opacity: 0; transform: translateY(10px); }
+.say .g-said { opacity: 1; transform: none; transition: opacity .2s .15s, transform .35s .15s cubic-bezier(.2, 1.3, .4, 1); }
+.rec .g-area { box-shadow: 0 0 0 2px var(--rec), 0 0 24px rgb(220 61 67 / .6); } .rec .g-area .chip { display: none; }
+.rec .g-said::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--rec); animation: g-blink 1.4s steps(1) infinite; }
+.rec .g-bars i { animation: g-bar .9s ease-in-out infinite alternate; transform-origin: bottom; } .g-bars i:nth-child(2n) { animation-delay: -.5s; } .g-bars i:nth-child(3n) { animation-delay: -.8s; }
+@keyframes g-bar { from { transform: scaleY(.55); } to { transform: scaleY(1.08); } }
+
+/* 底部 */
+#guide footer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 22px 6px 26px; background: linear-gradient(transparent, rgb(10 11 13 / .5) 70%); }
+.g-dots-nav { display: flex; margin-left: -6px; } .g-dots-nav button { width: 19px; height: 24px; }
+.g-dots-nav button::before { content: ""; display: block; width: 7px; height: 7px; margin: 0 auto; border-radius: 4px; background: rgb(255 255 255 / .3); transition: background .25s; } .g-dots-nav button.on::before { width: 19px; background: #fff; } .g-dots-nav button.on { width: 31px; }
+.g-buttons { display: flex; gap: 8px; }
+.g-buttons button { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; color: var(--muted); font-weight: 500; }
+.g-buttons button:hover { background: var(--hover); color: var(--fg); } .g-buttons kbd { font: inherit; font-size: 12px; opacity: .6; }
+.g-buttons .main, .g-buttons .main:hover { background: var(--fill); color: var(--on); font-weight: 600; } .g-buttons .main:active { opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .g-scene, .g-caret, .flash::after, .rec .g-bars i, .rec .g-said::before { animation: none; }
+  #guide *, .g-scene { transition: none !important; }
+}

@@ -1,0 +1,54 @@
+[package]
+name = "pro-tool"
+version = "0.9.1"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+launcher-core = { path = "../crates/core" }
+tauri = { version = "2.13", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+clipboard-rs = "0.3.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+notify = "8"
+image = { version = "0.25", default-features = false, features = ["png"] }
+drag = "2.2"
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+gif = "0.14"
+tauri-nspanel = "2.1.1"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+objc2-quick-look-thumbnailing = { version = "0.3", features = ["block2"] }
+block2 = "0.6"
+objc2-vision = { version = "0.3.2", default-features = false, features = ["std", "VNObservation", "VNRecognizeTextRequest", "VNRequest", "VNRequestHandler", "VNTypes"] }
+core-graphics = "0.25"
+dispatch2 = "0.3"
+objc2-screen-capture-kit = { version = "0.3", features = ["objc2-core-media", "objc2-core-graphics"] }
+objc2-av-foundation = { version = "0.3", features = ["objc2-core-media"] }
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_Threading", "Win32_System_Com", "Win32_UI_Shell", "Win32_Graphics_Gdi",
+  "Media_Ocr", "Graphics_Imaging", "Storage_Streams", "Foundation_Collections",
+] }

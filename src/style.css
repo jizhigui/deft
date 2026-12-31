@@ -1,0 +1,137 @@
+@import "./base.css";
+/* macOS 的窗口本身是毛玻璃，网页只盖一层半透明底色 */
+.mac, .mac body { background: transparent; }
+/* 不能直接设在 body 上：body 的背景会铺满整个画布，圆角外也会有颜色 */
+.mac body::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 18px; background: var(--glass); box-shadow: inset 0 0 0 .5px var(--rim); }
+:root { --rim: rgb(255 255 255 / .7); } @media (prefers-color-scheme: dark) { :root { --rim: rgb(255 255 255 / .14); } }
+body { position: relative; display: flex; flex-direction: column; }
+
+header { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 20px; }
+#glass { display: grid; place-items: center; width: 28px; height: 28px; margin: 0; border-radius: 8px; color: var(--muted); }
+#glass.on { display: flex; align-items: center; gap: 5px; width: auto; height: 32px; margin: 0 2px 0 -4px; padding: 0 10px 0 4px; color: var(--fg); font-size: 15px; font-weight: 600; white-space: nowrap; }
+#glass.on:hover { background: var(--hover); }
+#glass svg { width: 21px; height: 21px; } #glass.on svg { width: 19px; height: 19px; stroke-width: 2; }
+#q { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; caret-color: var(--accent); font: inherit; font-size: 21px; letter-spacing: -.005em; }
+#q::placeholder { color: var(--faint); opacity: .8; }
+#tabs { gap: 2px; padding: 0; background: none; font-size: 13px; }
+#tabs button { padding: 0 11px; border-radius: 8px; color: var(--muted); line-height: 28px; }
+#tabs button[aria-pressed=true] { background: var(--cap) !important; box-shadow: none !important; font-weight: 500; }
+#tabs button:hover { color: var(--fg); }
+#tools { display: flex; gap: 2px; }
+#tools button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--faint); }
+#tools button:hover { background: var(--hover); color: var(--fg); }
+#tools button.on { background: var(--fill); color: var(--on); }
+#tools svg { width: 19px; height: 19px; }
+
+main { flex: 1; min-height: 0; display: flex; }
+#list { flex: 0 0 56%; overflow-y: scroll; padding: 0 3px 8px 10px; scroll-padding: 30px 0 8px; }
+/* 最下面露出半行时淡出。输入途中不加，每次按键能省下约 1 毫秒 */
+#list.still { -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+#list::-webkit-scrollbar { width: 9px; }
+#list::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: none; }
+#list:hover::-webkit-scrollbar-thumb, #list.moving::-webkit-scrollbar-thumb { background: var(--sel) content-box; }
+#list::-webkit-scrollbar-thumb:hover { background: var(--faint) content-box; }
+#list::-webkit-scrollbar-track { margin: 0 0 6px; }
+#list h2 { padding: 13px 10px 5px; color: var(--faint); font-size: 11.5px; font-weight: 600; line-height: 16px; letter-spacing: .02em; }
+#list h2:first-child { padding-top: 4px; }
+.row { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 10px; }
+.row:hover { background: var(--hover); }
+.row.on { background: var(--pick); box-shadow: var(--pick-edge); }
+.row.on .title { font-weight: 500; }
+.row .icon { flex: none; width: 28px; height: 28px; }
+.row .text { flex: 1; min-width: 0; }
+.row .title, .row .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .title { font-size: 14px; line-height: 20px; }
+.row .sub { color: var(--faint); font-size: 12px; line-height: 16px; }
+.row.doc, .row.calc { height: 48px; }
+.row.calc .title { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.row.image { height: 58px; }
+.row.image .tile { width: 64px; height: 44px; }
+.row.image .tile svg { width: 22px; height: 22px; }
+.row .thumb { flex: none; width: 64px; height: 44px; object-fit: cover; border-radius: 7px; background: var(--hover); box-shadow: 0 0 0 .5px var(--line); }
+.film { position: relative; flex: none; display: flex; } .film i { position: absolute; font-style: normal; }
+.film .play { left: calc(50% - 10px); top: calc(50% - 10px); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgb(22 23 28 / .72); box-shadow: 0 0 0 .5px rgb(255 255 255 / .3); color: #fff; }
+.film .play svg { width: 10px; height: 10px; fill: currentColor; stroke-width: 1; }
+.film .chip { right: 3px; bottom: 3px; padding: 0 4px; border-radius: 4px; font-size: 9.5px; font-weight: 600; line-height: 14px; }
+.row .running { flex: none; width: 5px; height: 5px; margin-right: 2px; border-radius: 50%; background: var(--faint); opacity: .75; }
+/* 行尾的快捷键只是顺带提一句，不画键帽 */
+.row .hot, .row .nth { gap: 1px; } .row .nth .cap { min-width: 0; padding: 0; background: none; box-shadow: none; font-size: 12.5px; } .row .hot .cap { min-width: 0; padding: 0; background: none; box-shadow: none; color: var(--faint); font-size: 12.5px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 填写短语 */
+.row.field { gap: 12px; }
+.row.field .step { width: 20px; border-radius: 10px; background: var(--cap); color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 20px; text-align: center; }
+.row.field.on .step { background: var(--fill); color: var(--on); }
+.row.field .name { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.field .value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); text-align: right; }
+.row .when { flex: none; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.row.on .when, .row.on .sub { color: var(--muted); }
+.row .mark svg { width: 14px; height: 14px; color: var(--muted); }
+.row .nth { display: none; }
+.holding .row .nth { display: inline-flex; }
+.holding .row .when, .holding .row .hot { display: none; }
+/* 没有内容时不分左右两栏 */
+#list:has(> .empty) { flex: 1; overflow: hidden; } #list:has(> .empty) + #preview { display: none; }
+#list .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; padding: 0 24px 48px 17px; color: var(--muted); font-size: 13px; line-height: 20px; text-align: center; }
+#list .empty .tile { width: 56px; height: 56px; margin-bottom: 14px; border-radius: 16px; } #list .empty .tile svg { width: 27px; height: 27px; stroke-width: 1.5; }
+#list .empty strong { color: var(--fg); font-weight: 600; font-size: 15px; line-height: 22px; }
+
+/* 右边是一块独立的面板，内容放在上面，左右就分出了主次 */
+#preview { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; margin: 2px 14px 10px 8px; padding: 18px 18px 16px; border-radius: 13px; background: var(--plate); box-shadow: var(--plate-edge); position: relative; isolation: isolate; overflow: hidden; }
+#preview:empty { visibility: hidden; }
+/* 应用图标自己的颜色在身后晕开一层，每个应用的面板气氛都不一样 */
+#preview .halo { position: absolute; z-index: -1; left: calc(50% - 230px); top: calc(37% - 230px); width: 460px; height: 460px; opacity: .55; pointer-events: none; }
+@media (prefers-color-scheme: dark) { #preview .halo { opacity: .6; } }
+#preview .body { flex: 1; min-height: 0; overflow: auto; }
+#preview .body::-webkit-scrollbar { width: 9px; }
+#preview .body::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: var(--faint) content-box; opacity: .5; }
+#preview .card { margin: -4px -8px 0 0; padding: 4px 8px 20px 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+#preview pre { font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; cursor: text; }
+#preview .image { display: flex; align-items: center; justify-content: center; margin: -4px; padding: 4px; overflow: hidden; }
+#preview .image img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 0 0 .5px var(--line), 0 6px 18px -8px rgb(0 0 0 / .35); }
+#preview .image .film { max-width: 100%; max-height: 100%; } #preview .film .play { left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; } #preview .film .play svg { width: 20px; height: 20px; }
+#preview .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+#preview .hero img { width: 96px; height: 96px; margin-bottom: 8px; }
+#preview .hero .tile { width: 72px; height: 72px; margin-bottom: 14px; border-radius: 18px; font-size: 30px; }
+#preview .hero .tile svg { width: 34px; height: 34px; stroke-width: 1.5; }
+#preview .hero strong { font-size: 17px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+#preview pre.plain { font: 14px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+/* 一句话、颜色、链接、文件：各有各的样子，不都是左上角的一小段字 */
+#preview .quote strong { font-size: 22px; line-height: 1.5; text-wrap: balance; user-select: text; cursor: text; } #preview .quote.long strong { font-size: 18px; line-height: 1.6; }
+#preview .hero .color { width: 132px; height: 132px; margin-bottom: 14px; border-radius: 28px; box-shadow: inset 0 0 0 1px rgb(128 128 128 / .3), 0 10px 24px -10px rgb(0 0 0 / .35); }
+#preview .link p { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow-wrap: anywhere; user-select: text; cursor: text; }
+#preview .names div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); } #preview .names b, #preview .names small { display: block; overflow-wrap: anywhere; } #preview .names b { font-weight: 500; line-height: 20px; } #preview .names small { color: var(--muted); font-size: 12px; line-height: 17px; }
+#preview .result strong { font-weight: 600; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; user-select: text; }
+#preview .result p { font-size: 14px; }
+#preview .hero p { max-width: 260px; color: var(--muted); font-size: 13px; line-height: 1.6; text-wrap: pretty; }
+#preview .hero .keys { margin-top: 12px; }
+#preview .hero .keys { gap: 6px; } #preview .hero .cap { min-width: 30px; border-radius: 7px; color: var(--fg); font-size: 14px; line-height: 29px; }
+#preview dl { padding-top: 13px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 18px; }
+#preview dl div { display: flex; justify-content: space-between; gap: 16px; }
+#preview dl div + div { margin-top: 9px; }
+#preview dt { flex: none; color: var(--faint); }
+#preview dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+#dock { flex: none; align-self: stretch; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 10px; border-top: 1px solid var(--line); }
+/* 每个动作的位置固定，上下选择时按钮不会左右跳；“更多”总在最右边 */
+#dock .act { flex: 0 0 152px; flex-direction: row; gap: 7px; height: 36px; max-width: none; padding: 0 11px; border-radius: 10px; font-size: 13px; }
+#dock .act svg { flex: none; width: 17px; height: 17px; }
+#dock .act.more { flex-basis: auto; margin-left: auto; }
+/* 平时只写回车和“更多”的按键，按住 ⌥ 或指着时才显示其他的 */
+#dock .act .key { position: static; margin-left: auto; font-size: 12px; opacity: 0; }
+#dock .act.on .key, #dock .act.more .key, #dock .act:hover .key, .keying #dock .key { opacity: 1; }
+#dock .act.more .key { margin-left: 3px; }
+#dock:empty { display: none; }
+#dock .say { display: flex; align-items: center; gap: 10px; padding: 6px 10px; max-height: 120px; overflow: auto; white-space: pre-wrap; font-size: 13px; line-height: 1.5; user-select: text; }
+#dock .say svg { flex: none; width: 19px; height: 19px; color: var(--ok); }
+#dock .say.error svg, #dock .say.ask svg { color: var(--danger); }
+@media (prefers-reduced-transparency: reduce) { .mac body::before { background: var(--bg); } }
+
+
+
+/* 提示里的按钮，和正在执行的转圈 */
+#dock .say span { flex: 0 1 auto; } #dock .say button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 7px 0 11px; border-radius: 8px; background: var(--cap); font-weight: 500; }
+#dock .say button:first-of-type { margin-left: 6px; } #dock .say button:hover { background: var(--sel); }
+#dock .say button.yes { background: var(--fill); color: var(--on); } #dock .say.ask button.yes { background: color-mix(in srgb, var(--danger) 13%, transparent); color: var(--danger); }
+#dock .say button .cap { min-width: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-size: 11px; font-weight: 600; opacity: .8; }
+.spin { flex: none; width: 16px; height: 16px; margin: 0 2px; border: 2px solid var(--cap); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
